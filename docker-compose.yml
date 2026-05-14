@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  ecommerce-api:
+    build: ./ecommerce-api
+    container_name: ecommerce-api
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./ecommerce-api:/app
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_KEY=${API_KEY:-supersecretkey}
+    restart: unless-stopped
+    networks:
+      - ecommerce-network
+
+  mcp-server:
+    build: ./mcp-server
+    container_name: mcp-server
+    depends_on:
+      - ecommerce-api
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_BASE_URL=http://ecommerce-api:8000
+      - API_KEY=${API_KEY:-supersecretkey}
+    stdin_open: true
+    tty: true
+    networks:
+      - ecommerce-network
+    volumes:
+      - ./mcp-server:/app
+
+networks:
+  ecommerce-network:
+    driver: bridge

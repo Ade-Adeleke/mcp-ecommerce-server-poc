@@ -1,0 +1,16 @@
+mcp-server/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+venv
+.venv
+.env
+
+mcp-server/.venv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
